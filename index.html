@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>HYDRA ESPORTS STORE</title>
+<style>
+:root{--bg:#090b14;--panel:#121727;--panel2:#191f33;--text:#f5f7ff;--muted:#a8b0c8;--accent:#9b5cff;--accent2:#22d3ee;--line:#2b3450}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#25144a 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{position:sticky;top:0;z-index:5;background:#090b14eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;letter-spacing:1.3px}.brand span{color:var(--accent2)}button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,var(--accent),#6542df);color:white;font-weight:750;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}
+.hero{padding:62px 0 38px}.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:12px 0;max-width:760px}h1 em{font-style:normal;color:var(--accent2)}
+.lead{color:var(--muted);max-width:650px}.notice{border:1px solid #7254a7;background:#211638;border-radius:14px;padding:14px 16px;color:#e9dcff;margin:24px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 16px}h2{margin:0;font-size:25px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:48px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.art{height:160px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 40%,#49317c,#171d31 70%)}
+.cardbody{padding:16px}.card h3{margin:0 0 5px}.price{font-size:20px;font-weight:850;margin:12px 0}.tag{font-size:11px;color:var(--accent2);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.card button{width:100%}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin:24px 0 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.cartrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:4px 10px;border-radius:8px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1120;color:white;margin:6px 0 13px;font:inherit}
+label{font-size:13px;color:var(--muted)}.total{font-size:22px;font-weight:900;display:flex;justify-content:space-between;margin:16px 0}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+.empty{color:var(--muted);padding:18px 0}.fine{font-size:12px;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.hero{padding-top:42px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.nav{height:62px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">HYDRA <span>ESPORTS</span> STORE</div><button class="secondary" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">Cart <span id="cartCount">0</span></button></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">LEVEL UP YOUR GAME</div>
+<h1>THE GAMING STORE<br><em>BUILT FOR PLAYERS.</em></h1>
+<p class="lead">Discover gaming merchandise and products from the Hydra Esports community. Add products to your cart and review your order before checkout.</p>
+<div class="notice"><strong>Store setup note:</strong> Only list products you own or are authorized to sell. This starter store does not offer or facilitate unauthorized resale or transfer of Clash of Clans virtual items.</div>
+</section>
+<div class="section-head"><div><div class="eyebrow">SHOP</div><h2>Featured products</h2></div><div class="muted">Demo catalogue — edit before publishing</div></div>
+<section class="grid" id="products"></section>
+<section class="layout">
+<div class="panel" id="cart"><div class="section-head"><h2>Your cart</h2><button class="secondary" onclick="clearCart()">Clear</button></div><div id="cartItems" class="empty">Your cart is empty.</div><div class="total"><span>Total</span><span id="total">₹0</span></div><p class="fine">Shipping, taxes and final availability are confirmed by the store before payment.</p></div>
+<div class="panel"><div class="eyebrow">CHECKOUT</div><h2>Customer details</h2>
+<form id="checkout">
+<label for="customer">Full name</label><input id="customer" required placeholder="Your name">
+<label for="phone">Phone number</label><input id="phone" required inputmode="tel" placeholder="+91">
+<label for="email">Email (optional)</label><input id="email" type="email" placeholder="you@example.com">
+<label for="address">Delivery address / order notes</label><textarea id="address" rows="3" placeholder="Enter delivery details or notes"></textarea>
+<button id="placeOrder" type="submit" style="width:100%">Review order</button>
+</form><p class="fine" id="status" aria-live="polite">Demo checkout only. No payment is collected and no order is sent to a server.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Hydra Esports Store · Independent community store. Not affiliated with Supercell.</div></footer>
+<script>
+const products = [
+ {id:1,name:"Official Gaming T-Shirt",category:"Apparel",price:699,icon:"👕",desc:"Replace with an authorized product and your own photo."},
+ {id:2,name:"Gaming Desk Mat",category:"Accessories",price:499,icon:"🎮",desc:"Replace with an authorized product and your own photo."},
+ {id:3,name:"Esports Sticker Pack",category:"Merchandise",price:149,icon:"⚡",desc:"Replace with an authorized product and your own photo."}
+];
+let cart = {};
+const money = n => "₹"+n.toLocaleString("en-IN");
+function renderProducts(){
+ document.querySelector("#products").innerHTML=products.map(p=>`<article class="card"><div class="art">${p.icon}</div><div class="cardbody"><div class="tag">${p.category}</div><h3>${p.name}</h3><div class="muted">${p.desc}</div><div class="price">${money(p.price)}</div><button onclick="add(${p.id})">Add to cart</button></div></article>`).join("");
+}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function change(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function clearCart(){cart={};renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart);let count=0,sum=0;
+ entries.forEach(([id,q])=>{count+=q;sum+=products.find(p=>p.id==id).price*q});
+ document.querySelector("#cartCount").textContent=count;
+ document.querySelector("#total").textContent=money(sum);
+ document.querySelector("#cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cartrow"><div><strong>${p.name}</strong><div class="muted">${money(p.price)} each</div></div><div class="qty"><button class="secondary" type="button" onclick="change(${id},-1)">−</button>${q}<button class="secondary" type="button" onclick="change(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Your cart is empty.</div>';
+ document.querySelector("#placeOrder").disabled=!entries.length;
+}
+document.querySelector("#checkout").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!Object.keys(cart).length)return;
+ const name=document.querySelector("#customer").value.trim();
+ const phone=document.querySelector("#phone").value.trim();
+ const email=document.querySelector("#email").value.trim();
+ const address=document.querySelector("#address").value.trim();
+ const lines=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id==id);return `${p.name} x ${q} = ${money(p.price*q)}`});
+ const total=Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ const summary=`ORDER REVIEW\nName: ${name}\nPhone: ${phone}\nEmail: ${email||"Not provided"}\nNotes/address: ${address||"Not provided"}\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\n\nThis is a preview only. Connect a secure backend and authorized payment provider before accepting real orders.`;
+ const w=window.open("","_blank");
+ if(w){w.document.write(`<pre style="white-space:pre-wrap;font:16px system-ui;padding:24px">${summary.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</pre>`);w.document.close();}
+ document.querySelector("#status").textContent="Order preview opened. This demo does not submit or save orders.";
+});
+document.querySelector("#year").textContent=new Date().getFullYear();
+renderProducts();renderCart();
+</script>
+</body>
+</html>
